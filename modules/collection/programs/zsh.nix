@@ -86,7 +86,7 @@ in {
     files = let
       check = {
         environment = config.environment.sessionVariables != {};
-        plugins = cfg.plugins != [];
+        plugins = cfg.plugins != {};
         initConfig = cfg.initConfig != "";
       };
     in {
