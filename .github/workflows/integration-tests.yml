@@ -4,7 +4,7 @@ on:
   pull_request:
     branches:
       - main
-    path:
+    paths:
       - modules/**
       # Important files, changes to them will trigger an execution of all checks.
       # They need to be added to the criticialPaths array in [./create-test-plan.sh].
