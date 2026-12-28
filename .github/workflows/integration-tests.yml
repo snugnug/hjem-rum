@@ -26,10 +26,10 @@ jobs:
       checks: ${{ steps.get-changed-checks.outputs.checks }}
       run-all-checks: ${{ steps.get-changed-checks.outputs.run-all-checks }}
     steps:
-      - uses: actions/checkout@v4.1.7
+      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
         with:
           fetch-depth: 0 # Need the entire history to properly calculate the diff
-      - uses: DeterminateSystems/nix-installer-action@v17
+      - uses: DeterminateSystems/nix-installer-action@21a544727d0c62386e78b4befe52d19ad12692e3 # v17
       - name: Get changed checks
         id: get-changed-checks
         run: ./.github/workflows/create-test-plan.sh
@@ -43,8 +43,8 @@ jobs:
       matrix:
         check: ${{ fromJSON(needs.create-test-plan.outputs.checks) }}
     steps:
-      - uses: actions/checkout@v4.1.7
-      - uses: DeterminateSystems/nix-installer-action@v17
+      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+      - uses: DeterminateSystems/nix-installer-action@21a544727d0c62386e78b4befe52d19ad12692e3 # v17
       - run: |
           nix run .#checks.x86_64-linux.${{ matrix.check }}.driver
 
@@ -54,8 +54,8 @@ jobs:
     needs: create-test-plan
     if: ${{ needs.create-test-plan.outputs.run-all-checks == 'true' }}
     steps:
-      - uses: actions/checkout@v4.1.7
-      - uses: DeterminateSystems/nix-installer-action@v17
+      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
+      - uses: DeterminateSystems/nix-installer-action@21a544727d0c62386e78b4befe52d19ad12692e3 # v17
       - run: |
           nix flake check
 
