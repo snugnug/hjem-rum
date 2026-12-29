@@ -73,7 +73,8 @@
     # Provides checks to invoke with 'nix flake check'
     checks = forAllSystems (
       pkgs:
-        import ./modules/tests {
+        {inherit (self.packages.${pkgs.stdenv.hostPlatform.system}) docs;}
+        // import ./modules/tests {
           inherit self pkgs;
           inherit (nixpkgs) lib;
           testDirectory = ./modules/tests/collection;
