@@ -41,7 +41,7 @@
     hjemModules = {
       hjem-rum = import ./modules/hjem.nix {
         inherit (nixpkgs) lib;
-        inherit rumLib inputs;
+        inherit rumLib;
       };
       default = self.hjemModules.hjem-rum;
     };
